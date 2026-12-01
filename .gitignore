@@ -1,0 +1,26 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Advent of Code — don't commit your personal puzzle inputs
+inputs/*.txt
+!inputs/.gitkeep
+
+# Session cookie — never commit this
+session.txt
+.env
+
+# Testing / tooling
+.pytest_cache/
+.coverage
+htmlcov/
