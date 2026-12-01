@@ -8,7 +8,7 @@ from pathlib import Path
 
 from aoc.config import INPUTS_DIR, YEAR
 
-USER_AGENT = "aoc-2026 template (https://github.com/yourname/aoc-2026)"
+USER_AGENT = "github.com/jacoobes/aoc-2026 by github:jacoobes"
 
 
 def get_session(session: str | None = None) -> str:
