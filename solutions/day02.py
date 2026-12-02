@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 from typing import List
-from functools import cmp_to_key, reduce
 
 rainbow = ['r', 'o', 'y', 'g', 'b', 'v']
 def parse(data: str):
