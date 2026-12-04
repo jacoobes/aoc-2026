@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 from typing import Dict, List, Tuple
+from itertools import combinations, product
 import math
 
 
@@ -43,32 +44,34 @@ def part1(data) -> int:
 
     return squares
 
-def distance(p1: Tuple[int, int], p2: Tuple[int, int]):
-    return math.sqrt((p2[0] - p1[0]) ** 2  + (p2[1] - p1[1]) ** 2)
+
 
 def rotate(point: Tuple[int,int]):
     return (point[1], -1 * point[0])
 
-def get_possible_rotations(grid: List[List[str]], row: int, col: int):
-    c1=grid[row][col]
-    if c1 != '#':
-        return None
+    
 
-    count = 0
-    # find 3 other points
-        
-    return count
-
-# for a given point i,j, gather all other points
-# find distance
-# sides must be equal via distance
+# for all combinations of trees 
+# you'll need the displacement between two.
+# the displacements rotate them clockwise an counterclockwise
+# from the displacements calculate if the other two points are in the set of trees
+# i copied this form 
 def part2(data) -> int:
     """Solve part 2."""
-    rotations_from_point = 0
-    for i in range(len(data)):
-        for j in range(len(data[i])):
-            rotations = get_possible_rotations(data, i, j)
-            if rotations is not None:
-                rotations_from_point+=rotations
+    trees = [(i, j) for i, row in enumerate(data) for j, col in enumerate(row) if col == '#']
+    hashtrees = set(trees)
+    combi =  combinations(trees, 2)
+    sum = 0
+    for p1, p2 in combi:
+        r1, c1 = p1
+        r2, c2 = p2
+        # displacement
+        dr,dc= (r2 - r1), (c2 - c1)
 
-    return rotations_from_point
+        for pr, pc in [(-dc, dr), (dc, -dr)]:
+            if (r1+pr, c1+pc) in hashtrees and (r2+pr, c2+pc) in hashtrees:  
+                sum += 1
+
+    # the sum() was returning the number of sides that closed into being squares
+    # so we need to divide by 4
+    return int(sum / 4)
