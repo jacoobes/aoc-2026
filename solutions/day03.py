@@ -55,7 +55,7 @@ def rotate(point: Tuple[int,int]):
 # you'll need the displacement between two.
 # the displacements rotate them clockwise an counterclockwise
 # from the displacements calculate if the other two points are in the set of trees
-# i copied this form 
+# i copied this form  https://github.com/DuroCodes/advent-of-code/tree/main/2026
 def part2(data) -> int:
     """Solve part 2."""
     trees = [(i, j) for i, row in enumerate(data) for j, col in enumerate(row) if col == '#']
