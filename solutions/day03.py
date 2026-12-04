@@ -50,7 +50,7 @@ def rotate(point: Tuple[int,int]):
     return (point[1], -1 * point[0])
 
     
-
+# i couldn't solve this :(
 # for all combinations of trees 
 # you'll need the displacement between two.
 # the displacements rotate them clockwise an counterclockwise
