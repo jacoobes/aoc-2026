@@ -7,7 +7,7 @@ name = "aoc-2026"
 version = "0.1.0"
 description = "Advent of Code 2026 solutions with a CLI runner"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 license = "MIT"
 authors = [{ name = "Your Name" }]
 dependencies = []
