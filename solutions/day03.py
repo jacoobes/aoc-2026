@@ -1,10 +1,8 @@
 """Advent of Code 2026 - Day 3."""
 
 from __future__ import annotations
-from typing import Dict, List, Tuple
-from itertools import combinations, product
-import math
-
+from typing import List, Tuple
+from itertools import combinations
 
 def parse(data: str):
     """Parse the puzzle input into a convenient structure."""
